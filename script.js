@@ -12,22 +12,22 @@ document.querySelectorAll("button").forEach(button => {
 
         const value = button.innerText;
 
-        switch(value){
+        switch (value) {
 
             case "AC":
 
-                input="";
+                input = "";
                 break;
 
             case "=":
 
-                try{
+                try {
 
-                    input=eval(input).toString();
+                    input = eval(input).toString();
 
-                }catch{
+                } catch {
 
-                    input="Error";
+                    input = "Error";
 
                 }
 
@@ -35,12 +35,12 @@ document.querySelectorAll("button").forEach(button => {
 
             case "⌫":
 
-                input=input.slice(0,-1);
+                input = input.slice(0, -1);
                 break;
 
             default:
 
-                input+=value;
+                input += value;
 
         }
 
@@ -50,60 +50,60 @@ document.querySelectorAll("button").forEach(button => {
 
 });
 
-document.querySelector(".delete").addEventListener("click",()=>{
+document.querySelector(".delete").addEventListener("click", () => {
 
-    input=input.slice(0,-1);
+    input = input.slice(0, -1);
 
     updateDisplay();
 
 });
 
-document.addEventListener("keydown",(e)=>{
+document.addEventListener("keydown", (e) => {
 
-const key=e.key;
+    const key = e.key;
 
-if((key>="0" && key<="9") || "+-*/.%".includes(key)){
+    if ((key >= "0" && key <= "9") || "+-*/.%".includes(key)) {
 
-input+=key;
+        input += key;
 
-updateDisplay();
+        updateDisplay();
 
-}
+    }
 
-else if(key==="Enter"){
+    else if (key === "Enter") {
 
-e.preventDefault();
+        e.preventDefault();
 
-try{
+        try {
 
-input=eval(input).toString();
+            input = eval(input).toString();
 
-}
+        }
 
-catch{
+        catch {
 
-input="Error";
+            input = "Error";
 
-}
+        }
 
-updateDisplay();
+        updateDisplay();
 
-}
+    }
 
-else if(key==="Backspace"){
+    else if (key === "Backspace") {
 
-input=input.slice(0,-1);
+        input = input.slice(0, -1);
 
-updateDisplay();
+        updateDisplay();
 
-}
+    }
 
-else if(key==="Escape"){
+    else if (key === "Escape") {
 
-input="";
+        input = "";
 
-updateDisplay();
+        updateDisplay();
 
-}
+    }
 
 });
